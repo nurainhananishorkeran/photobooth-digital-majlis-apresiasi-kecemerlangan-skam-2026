@@ -124,7 +124,7 @@ document.querySelectorAll("input[name=ori]").forEach(function(r){
 });
 $("zoom").oninput=function(e){S.zoom=+e.target.value;clamp();draw()};
 
-function dims(){return S.ori=== "p"?[1080,1350]:[1350,1000]}
+function dims(){return S.ori==="p"?[1080,1350]:[1350,1000]}
 function geom(W,H){
   var s=Math.min(W,H)/1000,pad=56*s,hh=200*s,fh=170*s;
   return {s:s,pad:pad,x:pad,y:hh,w:W-2*pad,h:H-hh-fh};
@@ -220,7 +220,7 @@ async function startCam(){
   try{
     var st=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:1280},height:{ideal:1280}},audio:false});
     var v=document.createElement("video");v.playsInline=true;v.muted=true;v.srcObject=st;await v.play();
-    S.stream=st;S.vid=v;S.src=v;S.sw=v.videoWidth;S.sh=v.videoHeight;S.mirror=S.facing=== "user";S.live=true;S.px=S.py=0;
+    S.stream=st;S.vid=v;S.src=v;S.sw=v.videoWidth;S.sh=v.videoHeight;S.mirror=S.facing==="user";S.live=true;S.px=S.py=0;
     ["snapBtn","flipBtn","stopBtn"].forEach(function(i){$(i).hidden=false});$("camBtn").hidden=true;
     msg("Kamera aktif. Tekan “Ambil Gambar”.");loop();
   }catch(e){msg("Kamera tidak dapat dibuka. Sila benarkan akses kamera atau gunakan muat naik.")}
@@ -241,7 +241,7 @@ function snap(){
 }
 $("camBtn").onclick=function(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg("Pelayar ini tidak menyokong kamera. Sila muat naik gambar.");return}startCam()};
 $("snapBtn").onclick=snap;$("stopBtn").onclick=function(){stopCam()};
-$("flipBtn").onclick=function(){S.facing=S.facing=== "user"?"environment":"user";startCam()};
+$("flipBtn").onclick=function(){S.facing=S.facing==="user"?"environment":"user";startCam()};
 $("upBtn").onclick=function(){$("file").click()};
 $("file").onchange=function(e){
   var f=e.target.files[0];if(!f)return;
@@ -249,7 +249,7 @@ $("file").onchange=function(e){
   img.onload=function(){stopCam(true);S.src=img;S.sw=img.naturalWidth;S.sh=img.naturalHeight;S.mirror=false;S.px=S.py=0;S.zoom=1;$("zoom").value=1;draw();upd();msg("Gambar dimuat naik.")};
   img.onerror=function(){msg("Fail tidak dapat dibaca.")};img.src=u;e.target.value="";
 };
-function upd(){ $("sendBtn").disabled=!S.src||S.live}
+function upd(){$("sendBtn").disabled=!S.src||S.live}
 
 /* drag to pan */
 var drag=null;
